@@ -377,14 +377,17 @@
                 }
 
                 // Foreground message listener when website tab is open
-                onMessage(messaging, (payload) => {
-                    console.log("Foreground payload received:", payload);
-                    new Notification(payload.notification.title, {
-                        body: payload.notification.body,
-                        icon: "/logo.png",
-                        image: payload.notification.image
-                    });
-                });
+                // Replace lines 379-385 in index.html:
+onMessage(messaging, (payload) => {
+    console.log("Foreground payload received:", payload);
+    if (payload.notification) {
+        swRegistration.showNotification(payload.notification.title, {
+            body: payload.notification.body,
+            icon: "/logo.png",
+            image: payload.notification.image
+        });
+    }
+});
             } catch (err) {
                 console.error("Error retrieving FCM token:", err);
             }
