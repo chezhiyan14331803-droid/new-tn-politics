@@ -3924,7 +3924,7 @@ ins.adsbygoogle[data-anchor-status="displayed"] {
 }
 /* Ensure mobile browser safe area below content */
 body {
-    padding-bottom: 80px !important;
+    padding-bottom: 81px !important;
 }
 
 /* Force Google AdSense mobile overlay layer above site elements */
